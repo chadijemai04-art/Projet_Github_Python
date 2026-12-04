@@ -1,7 +1,10 @@
 taches = [
-    {"id": 1, "titre": "Devoir Python", "description": "Exercices 1 a 5", "echeance": "10/11/2026", "priorite": 2, "terminee": False},
-    {"id": 2, "titre": "Reunion de projet", "description": "Avec le groupe", "echeance": "12/11/2026", "priorite": 1, "terminee": False},
-    {"id": 3, "titre": "Ranger la chambre", "description": "Bureau et armoire", "echeance": "15/11/2026", "priorite": 3, "terminee": True},
+    {"id": 1, "titre": "Devoir Python", "description": "Exercices 1 a 5",
+        "echeance": "10/11/2026", "priorite": 2, "terminee": False},
+    {"id": 2, "titre": "Reunion de projet", "description": "Avec le groupe",
+        "echeance": "12/11/2026", "priorite": 1, "terminee": False},
+    {"id": 3, "titre": "Ranger la chambre", "description": "Bureau et armoire",
+        "echeance": "15/11/2026", "priorite": 3, "terminee": True},
 ]
 
 niveaux = {1: "haute", 2: "moyenne", 3: "basse"}
@@ -50,7 +53,8 @@ def afficher_liste(liste):
         return
     for t in liste:
         etat = "terminee" if t["terminee"] else "a faire"
-        print(t["id"], "|", t["titre"], "|", t["description"], "|", t["echeance"], "|", niveaux[t["priorite"]], "|", etat)
+        print(t["id"], "|", t["titre"], "|", t["description"], "|",
+              t["echeance"], "|", niveaux[t["priorite"]], "|", etat)
 
 
 def ajouter():
@@ -113,14 +117,36 @@ def modifier():
     print("Tache modifiee")
 
 
-def terminer():
-    i = saisir_entier("Id de la tache terminee : ")
+def supprimer():
+    i = saisir_entier("Id de la tache a supprimer : ")
     tache = chercher_id(i)
     if tache is None:
         print("Erreur : id introuvable")
         return
-    tache["terminee"] = True
-    print("Tache terminee")
+    reponse = input("Supprimer '" + tache["titre"] + "' ? (o/n) : ").strip().lower()
+    if reponse == "o":
+        taches.remove(tache)
+        print("Tache supprimee")
+    else:
+        print("Suppression annulee")
+
+
+def terminer():
+    i = saisir_entier("Id de la tache : ")
+    tache = chercher_id(i)
+    if tache is None:
+        print("Erreur : id introuvable")
+        return
+    if tache["terminee"]:
+        reponse = input("Deja terminee. Remettre a faire ? (o/n) : ").strip().lower()
+        if reponse == "o":
+            tache["terminee"] = False
+            print("Tache remise a faire")
+        else:
+            print("Aucun changement")
+    else:
+        tache["terminee"] = True
+        print("Tache terminee")
 
 
 def menu():
@@ -131,6 +157,7 @@ def menu():
     print("3. Rechercher une tache")
     print("4. Modifier une tache")
     print("5. Marquer une tache comme terminee")
+    print("6. Supprimer une tache")
     print("0. Quitter")
 
 
@@ -148,6 +175,8 @@ def main():
             modifier()
         elif choix == 5:
             terminer()
+        elif choix == 6:
+            supprimer()
         elif choix == 0:
             print("Au revoir")
             break
@@ -155,4 +184,5 @@ def main():
             print("Erreur : choix invalide")
 
 
-main()
+if __name__ == "__main__":
+    main()
